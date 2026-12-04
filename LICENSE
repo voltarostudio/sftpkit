@@ -1,5 +1,11 @@
+BSD 3-Clause License
+
+Copyright (c) 2026, Voltaro Studio
 Copyright (c) 2014, Dundee Media & Technology, Inc
 All rights reserved.
+
+sftpkit began as pysftp 0.2.9 by Dundee Media & Technology, Inc; its notice
+and conditions below apply to the whole work.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:

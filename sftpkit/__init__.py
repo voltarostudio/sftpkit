@@ -1,4 +1,7 @@
-"""A friendly Python SFTP interface."""
+"""A friendly Python SFTP interface.
+
+A maintained, drop-in successor to pysftp 0.2.9. See DECISIONS.md.
+"""
 from __future__ import print_function
 
 import os
@@ -11,15 +14,46 @@ import warnings
 
 import paramiko
 from paramiko import SSHException, AuthenticationException   # make available
-from paramiko import AgentKey, RSAKey, DSSKey
+from paramiko import AgentKey, PKey, RSAKey
 
-from pysftp.exceptions import (CredentialException, ConnectionException,
-                               HostKeysException)
-from pysftp.helpers import (st_mode_to_int, WTCallbacks, path_advance,
-                            path_retreat, reparent, walktree, cd, known_hosts)
+from .exceptions import (CredentialException, ConnectionException,
+                         HostKeysException)
+from .helpers import (st_mode_to_int, WTCallbacks, path_advance,
+                      path_retreat, reparent, walktree, cd, known_hosts)
+
+# paramiko 4 removed DSA keys. Keep the name where it still exists, so code
+# that used pysftp.DSSKey on an older paramiko keeps working.
+DSSKey = getattr(paramiko, "DSSKey", None)
+
+__version__ = "0.1.0"
+
+# Default keys, in the order they are tried (DECISIONS.md, D6).
+_DEFAULT_KEYS = ('~/.ssh/id_rsa', '~/.ssh/id_dsa', '~/.ssh/id_ed25519',
+                 '~/.ssh/id_ecdsa')
 
 
-__version__ = "0.2.9"
+def _load_private_key(path, passphrase):
+    """Load a private key of any type paramiko supports from a file."""
+    try:
+        return PKey.from_path(path, passphrase=passphrase)
+    except (paramiko.PasswordRequiredException,
+            paramiko.AuthenticationException):
+        raise
+    except (paramiko.SSHException, ValueError, TypeError) as err:
+        # PKey.from_path cannot read keys in the old PEM format for every
+        # type; fall back to trying each class, as pysftp did.
+        for cls_name in ("RSAKey", "Ed25519Key", "ECDSAKey", "DSSKey"):
+            cls = getattr(paramiko, cls_name, None)
+            if cls is None:
+                continue
+            try:
+                return cls.from_private_key_file(path, passphrase)
+            except paramiko.PasswordRequiredException:
+                raise
+            except paramiko.SSHException:
+                continue
+        raise paramiko.SSHException(
+            "Could not load private key %s: %s" % (path, err))
 # pylint: disable = R0913,C0302
 
 
@@ -56,17 +90,24 @@ class CnOpts(object):   # pylint:disable=r0903
             # can't find known_hosts in the standard place
             wmsg = "Failed to load HostKeys from %s.  " % knownhosts
             wmsg += "You will need to explicitly load HostKeys "
-            wmsg += "(cnopts.hostkeys.load(filename)) or disable"
+            wmsg += "(cnopts.hostkeys.load(filename)) or disable "
             wmsg += "HostKey checking (cnopts.hostkeys = None)."
             warnings.warn(wmsg, UserWarning)
         else:
             if len(self.hostkeys.items()) == 0:
                 raise HostKeysException('No Host Keys Found')
 
-    def get_hostkey(self, host):
+    def get_hostkey(self, host, port=22):
         '''return the matching hostkey to use for verification for the host
-        indicated or raise an SSHException'''
-        kval = self.hostkeys.lookup(host)  # None|{keytype: PKey}
+        indicated or raise an SSHException
+
+        OpenSSH saves a server on a port other than 22 as ``[host]:port``;
+        that entry is tried first, then the bare host name.'''
+        kval = None
+        if port != 22:
+            kval = self.hostkeys.lookup("[%s]:%d" % (host, port))
+        if kval is None:
+            kval = self.hostkeys.lookup(host)  # None|{keytype: PKey}
         if kval is None:
             raise SSHException("No hostkey for host %s found." % host)
         # return the pkey from the dict
@@ -110,6 +151,11 @@ class Connection(object):   # pylint:disable=r0902,r0904
     def __init__(self, host, username=None, private_key=None, password=None,
                  port=22, private_key_pass=None, ciphers=None, log=False,
                  cnopts=None, default_path=None):
+        # Set first, so close() and __del__ work even if connecting fails.
+        self._sftp_live = False
+        self._sftp = None
+        self._transport = None
+        self._cnopts = None
         # starting point for transport.connect options
         self._tconnect = {'username': username, 'password': password,
                           'hostkey': None, 'pkey': None}
@@ -129,14 +175,11 @@ class Connection(object):   # pylint:disable=r0902,r0904
             self._cnopts.ciphers = ciphers
         # check that we have a hostkey to verify
         if self._cnopts.hostkeys is not None:
-            self._tconnect['hostkey'] = self._cnopts.get_hostkey(host)
+            self._tconnect['hostkey'] = self._cnopts.get_hostkey(host, port)
 
-        self._sftp_live = False
-        self._sftp = None
         self._set_username()
         self._set_logging()
         # Begin the SSH transport.
-        self._transport = None
         self._start_transport(host, port)
         self._transport.use_compression(self._cnopts.compression)
         self._set_authentication(password, private_key, private_key_pass)
@@ -148,27 +191,21 @@ class Connection(object):   # pylint:disable=r0902,r0904
             # Use Private Key.
             if not private_key:
                 # Try to use default key.
-                if os.path.exists(os.path.expanduser('~/.ssh/id_rsa')):
-                    private_key = '~/.ssh/id_rsa'
-                elif os.path.exists(os.path.expanduser('~/.ssh/id_dsa')):
-                    private_key = '~/.ssh/id_dsa'
+                for candidate in _DEFAULT_KEYS:
+                    if os.path.exists(os.path.expanduser(candidate)):
+                        private_key = candidate
+                        break
                 else:
                     raise CredentialException("No password or key specified.")
 
-            if isinstance(private_key, (AgentKey, RSAKey)):
-                # use the paramiko agent or rsa key
+            if isinstance(private_key, (AgentKey, PKey)):
+                # use the paramiko agent key, or a key already loaded
                 self._tconnect['pkey'] = private_key
             else:
-                # isn't a paramiko AgentKey or RSAKey, try to build a
-                # key from what we assume is a path to a key
+                # build a key from what we assume is a path to a key
                 private_key_file = os.path.expanduser(private_key)
-                try:  # try rsa
-                    self._tconnect['pkey'] = RSAKey.from_private_key_file(
-                        private_key_file, private_key_pass)
-                except paramiko.SSHException:   # if it fails, try dss
-                    # pylint:disable=r0204
-                    self._tconnect['pkey'] = DSSKey.from_private_key_file(
-                        private_key_file, private_key_pass)
+                self._tconnect['pkey'] = _load_private_key(
+                    private_key_file, private_key_pass)
 
     def _start_transport(self, host, port):
         '''start the transport and set the ciphers if specified.'''
@@ -789,7 +826,7 @@ class Connection(object):   # pylint:disable=r0902,r0904
             self._transport.close()
             self._transport = None
         # clean up any loggers
-        if self._cnopts.log:
+        if self._cnopts is not None and self._cnopts.log:
             # if handlers are active they hang around until the app exits
             # this closes and removes the handlers if in use at close
             import logging
@@ -1010,7 +1047,11 @@ class Connection(object):   # pylint:disable=r0902,r0904
 
     def __del__(self):
         """Attempt to clean up if not explicitly closed."""
-        self.close()
+        try:
+            self.close()
+        except Exception:  # pylint:disable=w0703
+            # never raise from __del__: it would hide the real error
+            pass
 
     def __enter__(self):
         return self

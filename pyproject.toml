@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sftpkit"
+version = "0.1.0"
+description = "A maintained, drop-in successor to pysftp. Works with paramiko 4 and 5."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Voltaro Studio" }]
+dependencies = ["paramiko>=3.2"]
+keywords = ["sftp", "ssh", "pysftp", "paramiko", "file transfer"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: File Transfer Protocol (FTP)",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Source = "https://github.com/voltarostudio/sftpkit"
+Issues = "https://github.com/voltarostudio/sftpkit/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "cryptography"]
+
+[tool.hatch.build.targets.sdist]
+include = ["sftpkit", "tests", "LICENSE", "README.md", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

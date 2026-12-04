@@ -1,0 +1,953 @@
+{
+  "__init__.py": {
+    "CnOpts": {
+      "bases": [
+        "object"
+      ],
+      "kind": "class",
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "knownhosts",
+              "None"
+            ]
+          ]
+        },
+        "get_hostkey": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "host",
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "Connection": {
+      "bases": [
+        "object"
+      ],
+      "kind": "class",
+      "members": {
+        "__enter__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ]
+          ]
+        },
+        "__exit__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "etype",
+              null
+            ],
+            [
+              "value",
+              null
+            ],
+            [
+              "traceback",
+              null
+            ]
+          ]
+        },
+        "__init__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "host",
+              null
+            ],
+            [
+              "username",
+              "None"
+            ],
+            [
+              "private_key",
+              "None"
+            ],
+            [
+              "password",
+              "None"
+            ],
+            [
+              "port",
+              "22"
+            ],
+            [
+              "private_key_pass",
+              "None"
+            ],
+            [
+              "ciphers",
+              "None"
+            ],
+            [
+              "log",
+              "False"
+            ],
+            [
+              "cnopts",
+              "None"
+            ],
+            [
+              "default_path",
+              "None"
+            ]
+          ]
+        },
+        "active_ciphers": {
+          "kind": "property"
+        },
+        "active_compression": {
+          "kind": "property"
+        },
+        "cd": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              "None"
+            ]
+          ]
+        },
+        "chdir": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "chmod": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "mode",
+              "777"
+            ]
+          ]
+        },
+        "chown": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "uid",
+              "None"
+            ],
+            [
+              "gid",
+              "None"
+            ]
+          ]
+        },
+        "close": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ]
+          ]
+        },
+        "cwd": {
+          "kind": "alias",
+          "of": "chdir"
+        },
+        "execute": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "command",
+              null
+            ]
+          ]
+        },
+        "exists": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "get": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "localpath",
+              "None"
+            ],
+            [
+              "callback",
+              "None"
+            ],
+            [
+              "preserve_mtime",
+              "False"
+            ]
+          ]
+        },
+        "get_d": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotedir",
+              null
+            ],
+            [
+              "localdir",
+              null
+            ],
+            [
+              "preserve_mtime",
+              "False"
+            ]
+          ]
+        },
+        "get_r": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotedir",
+              null
+            ],
+            [
+              "localdir",
+              null
+            ],
+            [
+              "preserve_mtime",
+              "False"
+            ]
+          ]
+        },
+        "getcwd": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ]
+          ]
+        },
+        "getfo": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "flo",
+              null
+            ],
+            [
+              "callback",
+              "None"
+            ]
+          ]
+        },
+        "isdir": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "isfile": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "lexists": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "listdir": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              "'.'"
+            ]
+          ]
+        },
+        "listdir_attr": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              "'.'"
+            ]
+          ]
+        },
+        "logfile": {
+          "kind": "property"
+        },
+        "lstat": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "makedirs": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotedir",
+              null
+            ],
+            [
+              "mode",
+              "777"
+            ]
+          ]
+        },
+        "mkdir": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "mode",
+              "777"
+            ]
+          ]
+        },
+        "normalize": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "open": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remote_file",
+              null
+            ],
+            [
+              "mode",
+              "'r'"
+            ],
+            [
+              "bufsize",
+              "-1"
+            ]
+          ]
+        },
+        "put": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "localpath",
+              null
+            ],
+            [
+              "remotepath",
+              "None"
+            ],
+            [
+              "callback",
+              "None"
+            ],
+            [
+              "confirm",
+              "True"
+            ],
+            [
+              "preserve_mtime",
+              "False"
+            ]
+          ]
+        },
+        "put_d": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "localpath",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "confirm",
+              "True"
+            ],
+            [
+              "preserve_mtime",
+              "False"
+            ]
+          ]
+        },
+        "put_r": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "localpath",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "confirm",
+              "True"
+            ],
+            [
+              "preserve_mtime",
+              "False"
+            ]
+          ]
+        },
+        "putfo": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "flo",
+              null
+            ],
+            [
+              "remotepath",
+              "None"
+            ],
+            [
+              "file_size",
+              "0"
+            ],
+            [
+              "callback",
+              "None"
+            ],
+            [
+              "confirm",
+              "True"
+            ]
+          ]
+        },
+        "pwd": {
+          "kind": "property"
+        },
+        "readlink": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotelink",
+              null
+            ]
+          ]
+        },
+        "remote_server_key": {
+          "kind": "property"
+        },
+        "remove": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotefile",
+              null
+            ]
+          ]
+        },
+        "rename": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remote_src",
+              null
+            ],
+            [
+              "remote_dest",
+              null
+            ]
+          ]
+        },
+        "rmdir": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "security_options": {
+          "kind": "property"
+        },
+        "sftp_client": {
+          "kind": "property"
+        },
+        "stat": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ]
+          ]
+        },
+        "symlink": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remote_src",
+              null
+            ],
+            [
+              "remote_dest",
+              null
+            ]
+          ]
+        },
+        "timeout": {
+          "kind": "property",
+          "settable": true
+        },
+        "truncate": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "size",
+              null
+            ]
+          ]
+        },
+        "unlink": {
+          "kind": "alias",
+          "of": "remove"
+        },
+        "walktree": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "remotepath",
+              null
+            ],
+            [
+              "fcallback",
+              null
+            ],
+            [
+              "dcallback",
+              null
+            ],
+            [
+              "ucallback",
+              null
+            ],
+            [
+              "recurse",
+              "True"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "_generated_by": "tools/snapshot_api.py (never edit by hand)",
+  "_source": "commit 27c0c1e81cd3742e88c0b5976cf16a4ec5038c96: pysftp 0.2.9 unchanged",
+  "exceptions.py": {
+    "ConnectionException": {
+      "bases": [
+        "Exception"
+      ],
+      "kind": "class",
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "host",
+              null
+            ],
+            [
+              "port",
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "CredentialException": {
+      "bases": [
+        "Exception"
+      ],
+      "kind": "class",
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "message",
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "HostKeysException": {
+      "bases": [
+        "Exception"
+      ],
+      "kind": "class",
+      "members": {}
+    }
+  },
+  "helpers.py": {
+    "WTCallbacks": {
+      "bases": [
+        "object"
+      ],
+      "kind": "class",
+      "members": {
+        "__init__": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ]
+          ]
+        },
+        "dir_cb": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "pathname",
+              null
+            ]
+          ]
+        },
+        "dlist": {
+          "kind": "property",
+          "settable": true
+        },
+        "file_cb": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "pathname",
+              null
+            ]
+          ]
+        },
+        "flist": {
+          "kind": "property",
+          "settable": true
+        },
+        "ulist": {
+          "kind": "property",
+          "settable": true
+        },
+        "unk_cb": {
+          "kind": "method",
+          "sig": [
+            [
+              "self",
+              null
+            ],
+            [
+              "pathname",
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "cd": {
+      "kind": "function",
+      "sig": [
+        [
+          "localpath",
+          "None"
+        ]
+      ]
+    },
+    "known_hosts": {
+      "kind": "function",
+      "sig": []
+    },
+    "path_advance": {
+      "kind": "function",
+      "sig": [
+        [
+          "thepath",
+          null
+        ],
+        [
+          "sep",
+          "os.sep"
+        ]
+      ]
+    },
+    "path_retreat": {
+      "kind": "function",
+      "sig": [
+        [
+          "thepath",
+          null
+        ],
+        [
+          "sep",
+          "os.sep"
+        ]
+      ]
+    },
+    "reparent": {
+      "kind": "function",
+      "sig": [
+        [
+          "newparent",
+          null
+        ],
+        [
+          "oldpath",
+          null
+        ]
+      ]
+    },
+    "st_mode_to_int": {
+      "kind": "function",
+      "sig": [
+        [
+          "val",
+          null
+        ]
+      ]
+    },
+    "walktree": {
+      "kind": "function",
+      "sig": [
+        [
+          "localpath",
+          null
+        ],
+        [
+          "fcallback",
+          null
+        ],
+        [
+          "dcallback",
+          null
+        ],
+        [
+          "ucallback",
+          null
+        ],
+        [
+          "recurse",
+          "True"
+        ]
+      ]
+    }
+  }
+}
