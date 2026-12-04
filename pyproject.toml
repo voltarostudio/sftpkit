@@ -30,7 +30,7 @@ Issues = "https://github.com/voltarostudio/sftpkit/issues"
 dev = ["pytest>=8", "cryptography"]
 
 [tool.hatch.build.targets.sdist]
-include = ["sftpkit", "tests", "LICENSE", "README.md", "CHANGELOG.md"]
+include = ["sftpkit", "tests", "LICENSE", "README.md", "CHANGELOG.md", "MIGRATING.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

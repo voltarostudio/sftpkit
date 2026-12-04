@@ -31,6 +31,8 @@ with pysftp.Connection("example.com", username="deploy",
     sftp.put("report.csv", "/uploads/report.csv")
 ```
 
+Step by step, with the errors this fixes: [MIGRATING.md](MIGRATING.md).
+
 ## Differences from pysftp 0.2.9
 
 - Works with paramiko 3.2 through 5.x.
