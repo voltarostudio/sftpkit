@@ -25,7 +25,7 @@ from .helpers import (st_mode_to_int, WTCallbacks, path_advance,
 # that used pysftp.DSSKey on an older paramiko keeps working.
 DSSKey = getattr(paramiko, "DSSKey", None)
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 # Default keys, in the order they are tried (DECISIONS.md, D6).
 _DEFAULT_KEYS = ('~/.ssh/id_rsa', '~/.ssh/id_dsa', '~/.ssh/id_ed25519',
@@ -321,6 +321,9 @@ class Connection(object):   # pylint:disable=r0902,r0904
 
         """
         self._sftp_connect()
+        # pysftp needed localdir to exist already, and failed half-way if not
+        if not os.path.isdir(localdir):
+            os.makedirs(localdir)
         wtcb = WTCallbacks()
         self.walktree(remotedir, wtcb.file_cb, wtcb.dir_cb, wtcb.unk_cb)
         # handle directories we recursed through

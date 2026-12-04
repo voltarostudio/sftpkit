@@ -37,6 +37,7 @@ with pysftp.Connection("example.com", username="deploy",
 - Loads Ed25519 and ECDSA private keys. pysftp tried only RSA, then DSA.
 - Checks a server on a port other than 22 against its `[host]:port` entry in `known_hosts`, the form OpenSSH writes.
 - When `private_key` is not given, tries `~/.ssh/id_ed25519` and `~/.ssh/id_ecdsa` after pysftp's `id_rsa` and `id_dsa`.
+- `get_r` creates the local folder when it does not exist.
 - A failed connection raises only its own error. pysftp also raised `AttributeError: 'Connection' object has no attribute '_sftp_live'` while cleaning up.
 
 Every public name, method, argument and default of pysftp 0.2.9 is kept, and the exception types are the same. A test checks this against the original source on every change.

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sftpkit"
-version = "0.1.0"
+version = "1.0.0"
 description = "A maintained, drop-in successor to pysftp. Works with paramiko 4 and 5."
 readme = "README.md"
 license = "BSD-3-Clause"
@@ -14,7 +14,7 @@ authors = [{ name = "Voltaro Studio" }]
 dependencies = ["paramiko>=3.2"]
 keywords = ["sftp", "ssh", "pysftp", "paramiko", "file transfer"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

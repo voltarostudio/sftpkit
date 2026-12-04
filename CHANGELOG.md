@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 1.0.0 (2026-12-04)
 
 First version, from pysftp 0.2.9.
 
@@ -11,5 +11,6 @@ First version, from pysftp 0.2.9.
 - With no `private_key` given, tries `~/.ssh/id_ed25519` and `~/.ssh/id_ecdsa` after `id_rsa` and `id_dsa`.
 - Accepts any loaded `paramiko.PKey` as `private_key`, not only `RSAKey`.
 - A failed connection no longer raises a second `AttributeError` from `__del__`.
+- `get_r` creates the local folder when it does not exist. pysftp failed with `FileNotFoundError`.
 - Fixed a missing space in the `known_hosts` warning.
 - Requires Python 3.10 or later and paramiko 3.2 or later.

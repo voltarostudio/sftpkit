@@ -44,5 +44,5 @@ BSD-3-Clause, the same as pysftp. The original copyright notice stays in `LICENS
 `sftpkit`, a name of our own. We do not use the name `pysftp` for the package or the module, so nobody mistakes it for the original or installs both by accident.
 
 ## D9. Release
-- Version 0.1.0 until the owner tests it on a real server; then 1.0.0.
-- The repository stays private until the owner says to make it public.
+- 1.0.0 is the first release (2026-12-04), after the test suite passed against a real OpenSSH 10.5 server with RSA, ECDSA and Ed25519 keys (one with a passphrase). The owner left the release decision to Claude.
+- Releases go to PyPI from a version tag, through GitHub Actions and PyPI Trusted Publishing, so no token exists to leak.

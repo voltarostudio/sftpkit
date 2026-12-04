@@ -143,3 +143,12 @@ def test_unresolvable_host_raises_connection_exception(cnopts):
     with pytest.raises(sftpkit.ConnectionException):
         sftpkit.Connection("no-such-host.invalid", username="u",
                            password="p", cnopts=cnopts)
+
+
+def test_get_r_creates_missing_local_dir(sftp, remote_dir, tmp_path):
+    """pysftp failed with FileNotFoundError when localdir did not exist."""
+    sftp.makedirs("t/a/b")
+    sftp.putfo(io.BytesIO(b"1"), "t/a/b/f.txt")
+    with sftp.cd("t"):
+        sftp.get_r(".", str(tmp_path / "new" / "dest"))
+    assert (tmp_path / "new" / "dest" / "a" / "b" / "f.txt").read_bytes() == b"1"
