@@ -31,7 +31,7 @@ with pysftp.Connection("example.com", username="deploy",
     sftp.put("report.csv", "/uploads/report.csv")
 ```
 
-Step by step, with the errors this fixes: [MIGRATING.md](MIGRATING.md).
+Step by step, with the errors this fixes: [MIGRATING.md](https://github.com/voltarostudio/sftpkit/blob/main/MIGRATING.md).
 
 ## Differences from pysftp 0.2.9
 
@@ -56,4 +56,4 @@ sftpkit began as pysftp 0.2.9 by Dundee Media & Technology, Inc, under the BSD 3
 
 ## Licence
 
-BSD 3-Clause. See [LICENSE](LICENSE).
+BSD 3-Clause. See [LICENSE](https://github.com/voltarostudio/sftpkit/blob/main/LICENSE).
